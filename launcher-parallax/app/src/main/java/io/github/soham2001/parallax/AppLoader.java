@@ -80,8 +80,11 @@ final class AppLoader {
 
         final Collator collator = Collator.getInstance();
         collator.setStrength(Collator.SECONDARY);
-        Collections.sort(entries, (a, b) ->
-                Apps.compare(a.kind, a.label, a.pkg, b.kind, b.label, b.pkg, collator::compare));
+        // collator.compare(x, y) spelled out rather than passed as collator::compare: Collator carries
+        // both compare(String, String) and Comparator's compare(Object, Object), and which one a bare
+        // method reference means is the kind of thing that depends on the compiler's mood.
+        Collections.sort(entries, (a, b) -> Apps.compare(a.kind, a.label, a.pkg,
+                b.kind, b.label, b.pkg, (x, y) -> collator.compare(x, y)));
         return entries;
     }
 
