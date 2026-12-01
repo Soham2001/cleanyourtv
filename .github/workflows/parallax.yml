@@ -35,7 +35,10 @@ jobs:
           chmod +x gradlew
           # pipefail, or tee's exit code hides a failed build.
           set -o pipefail
-          ./gradlew --no-daemon testReleaseUnitTest lintRelease assembleRelease 2>&1 | tee build.log
+          # --console=plain: the rich console redraws lines with control characters, which tee
+          # captures verbatim and which then hid the lines naming the last failure.
+          ./gradlew --no-daemon --console=plain \
+            testReleaseUnitTest lintRelease assembleRelease 2>&1 | tee build.log
 
       - name: Say what broke, where it can be read without signing in
         if: failure()
@@ -44,14 +47,26 @@ jobs:
           # A public repository's Actions log still needs a GitHub sign-in to read, but a run's
           # annotations do not. So the lines that actually name the failure are emitted as one
           # annotation, with %0A for the newlines, which is how a workflow command carries them.
-          lines=$(grep -E "error:|Error:|FAILURE:|What went wrong|Caused by:|FAILED|Execution failed" build.log \
-            | head -n 25 \
-            | sed 's/%/%25/g' \
-            | awk '{printf "%s%%0A", $0}')
-          if [ -z "$lines" ]; then
-            lines=$(tail -n 25 build.log | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
-          fi
-          echo "::error::$lines"
+          encode() { sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}'; }
+
+          hits=$(grep -nE "error:|Error:|FAILURE:|What went wrong|Caused by:|FAILED|Execution failed|Lint found|failing test" build.log \
+            | head -n 30 | encode)
+          echo "::error title=Lines naming the failure::${hits:-none matched}"
+
+          # The tail unconditionally as well: the first pass through this grep missed the message
+          # that mattered, and a build that fails in a task nobody predicted leaves no useful
+          # keyword to search for. 80 lines covers Gradle's whole failure block.
+          echo "::error title=Last 80 lines::$(tail -n 80 build.log | encode)"
+
+          # Lint and the test reports say more than stdout does; print them when they exist.
+          for report in app/build/reports/lint-results-release.txt; do
+            [ -f "$report" ] && echo "::error title=$report::$(head -n 60 "$report" | encode)"
+          done
+          for xml in app/build/test-results/testReleaseUnitTest/*.xml; do
+            [ -f "$xml" ] || continue
+            grep -l "<failure" "$xml" >/dev/null 2>&1 || continue
+            echo "::error title=$(basename "$xml")::$(grep -A3 "<failure" "$xml" | head -n 40 | encode)"
+          done
       - name: Report the APK size
         working-directory: launcher-parallax
         run: |
