@@ -7,8 +7,10 @@
     <string name="tile_inputs">Inputs</string>
     <!-- Shown under the app name on the top shelf, for those two tiles only. -->
     <string name="hint_inputs">HDMI and the tuner</string>
-    <string name="hint_settings">This TV's own settings</string>
+    <!-- Worded without an apostrophe on purpose: a bare ' is invalid in a string resource, and
+         "Settings for this TV" says the same thing without an escape for a translator to lose. -->
+    <string name="hint_settings">Settings for this TV</string>
 
     <!-- %1$s is the app name. Shown when an app the grid still lists has gone. -->
-    <string name="open_failed">Couldn't open %1$s</string>
+    <string name="open_failed">Could not open %1$s</string>
 </resources>
