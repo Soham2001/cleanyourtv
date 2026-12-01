@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Clear at the top, almost black at the foot. The backdrop under it is a deep shade of the focused
+     app's own colour, so the artwork fades into that colour rather than onto a grey band. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:type="linear"
+        android:angle="270"
+        android:startColor="#00000000"
+        android:centerColor="#4D000000"
+        android:endColor="#F2000000" />
+</shape>

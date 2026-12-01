@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The shelf is a sibling of the grid, not a header inside it: a focus change updates the shelf on
+     every D-pad press, and reaching it through a RecyclerView holder that may have been recycled
+     would mean rebinding the grid to change a picture. The grid is drawn over the shelf, so rows
+     scrolling up pass across it while it fades. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <io.github.soham2001.parallax.BackdropView
+        android:id="@+id/backdrop"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <FrameLayout
+        android:id="@+id/shelf"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/shelf_height"
+        android:layout_marginTop="@dimen/top_bar_height">
+
+        <!-- Two layers, so one picture can fade in over the other as focus moves. -->
+        <ImageView
+            android:id="@+id/shelf_art_a"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:alpha="0"
+            android:contentDescription="@null" />
+
+        <ImageView
+            android:id="@+id/shelf_art_b"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:alpha="0"
+            android:contentDescription="@null" />
+
+        <!-- Darkens the foot of the artwork so the name stays readable and the picture melts into the
+             backdrop instead of ending on a hard line. -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/shelf_scrim" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|start"
+            android:layout_marginStart="@dimen/grid_side_padding"
+            android:layout_marginBottom="@dimen/grid_gap"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/shelf_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:includeFontPadding="false"
+                android:singleLine="true"
+                android:ellipsize="end"
+                android:maxWidth="600dp"
+                android:textColor="@color/shelf_name_text"
+                android:textSize="34sp"
+                android:fontFamily="sans-serif-light"
+                android:letterSpacing="-0.01" />
+
+            <TextView
+                android:id="@+id/shelf_hint"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/shelf_text_margin"
+                android:includeFontPadding="false"
+                android:singleLine="true"
+                android:ellipsize="end"
+                android:visibility="gone"
+                android:textColor="@color/shelf_hint_text"
+                android:textSize="14sp"
+                android:fontFamily="sans-serif" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- clipChildren and clipToPadding are both off so a focused icon can grow and cast its shadow
+         past the row it sits in, and so the first row can sit under the shelf rather than below it.
+         The padding itself is set in HomeActivity, from the shelf's height. -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/grid"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="@dimen/top_bar_height"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:focusable="false"
+        android:descendantFocusability="afterDescendants" />
+
+    <TextView
+        android:id="@+id/clock"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/top_bar_height"
+        android:layout_gravity="top|end"
+        android:layout_marginEnd="@dimen/grid_side_padding"
+        android:gravity="center_vertical"
+        android:textColor="@color/clock_text"
+        android:textSize="16sp"
+        android:fontFamily="sans-serif-light"
+        android:letterSpacing="0.02" />
+</FrameLayout>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Icons per row. Five is what tvOS puts on a 16:9 screen at this icon size; six makes them
+         noticeably smaller, four noticeably bigger. The icon's height follows from this and the real
+         screen width, so the 5:3 shape holds at any count. -->
+    <integer name="grid_columns">5</integer>
+</resources>

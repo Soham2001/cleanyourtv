@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Lint for the Parallax launcher. CI runs lintRelease; keep it at zero errors. -->
+<lint>
+    <!-- A string missing from a values-* folder falls back to English by design: translations arrive
+         one language at a time. -->
+    <issue id="MissingTranslation" severity="informational" />
+</lint>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What the window is painted before the backdrop takes an app's colour, and what shows through
+         while the app list loads. Matching AppLoader.DEFAULT_ACCENT's own backdrop keeps the first
+         frame from flashing a different shade. -->
+    <color name="window_base">#FF0B0B0C</color>
+
+    <color name="label_text">#F2FFFFFF</color>
+    <color name="shelf_name_text">#FFFFFFFF</color>
+    <color name="shelf_hint_text">#99FFFFFF</color>
+    <color name="clock_text">#B3FFFFFF</color>
+
+    <!-- Behind the adaptive launcher icon. -->
+    <color name="ic_launcher_background">#FF101014</color>
+</resources>

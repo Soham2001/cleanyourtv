@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-feature android:name="android.software.leanback" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+
+    <!-- No permissions at all. The home screen reads the installed app list, which package visibility
+         below covers, and draws a clock. It has no INTERNET permission, no background service and no
+         accessibility service, so there is nothing here to grant. -->
+
+    <!-- Android 11+ package visibility: without this the launcher sees an almost empty app list. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <!-- The two synthetic tiles (Shortcuts.java) are added only where these resolve. -->
+        <intent>
+            <action android:name="android.settings.SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="com.android.tv.action.VIEW_INPUTS" />
+        </intent>
+        <!-- Hold OK offers App info only where this resolves. -->
+        <intent>
+            <action android:name="android.settings.APPLICATION_DETAILS_SETTINGS" />
+            <data android:scheme="package" />
+        </intent>
+    </queries>
+
+    <application
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:banner="@drawable/banner"
+        android:theme="@style/Theme.Parallax"
+        android:allowBackup="false"
+        android:supportsRtl="true">
+
+        <activity
+            android:name=".HomeActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:stateNotNeeded="true"
+            android:excludeFromRecents="true"
+            android:clearTaskOnLaunch="true"
+            android:configChanges="orientation|screenSize|keyboard|keyboardHidden|uiMode"
+            android:screenOrientation="landscape">
+            <!-- One filter listing every category this TV family may send. CVTE firmware
+                 (ro.CVT_EN_COMMON_HOME_INTENT=1) sends Home as MAIN + HOME + COMMON_HOME and matches
+                 only a filter that lists both; ColorOS TV promotes at boot only a HOME that declares
+                 MODERN_HOME. A plain HOME intent still matches this filter. -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.COMMON_HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="com.heytap.tv.launcher.category.MODERN_HOME" />
+            </intent-filter>
+            <!-- So it also appears in the TV's own app list and can be opened from the stock home
+                 screen before it is made Home. -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

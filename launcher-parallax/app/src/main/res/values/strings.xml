@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Parallax</string>
+
+    <!-- The two tiles that are not installed apps. -->
+    <string name="tile_settings">Settings</string>
+    <string name="tile_inputs">Inputs</string>
+    <!-- Shown under the app name on the top shelf, for those two tiles only. -->
+    <string name="hint_inputs">HDMI and the tuner</string>
+    <string name="hint_settings">This TV's own settings</string>
+
+    <!-- %1$s is the app name. Shown when an app the grid still lists has gone. -->
+    <string name="open_failed">Couldn't open %1$s</string>
+</resources>

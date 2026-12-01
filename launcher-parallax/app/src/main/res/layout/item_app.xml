@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Half the grid gap as padding on every side: the other half comes from the next tile, and together
+     they are the room a focused icon grows into. The icon's height is set in HomeAdapter, from the real
+     column width, so the plate keeps its 5:3 shape. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="10dp"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <io.github.soham2001.parallax.IconView
+        android:id="@+id/icon"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:focusable="true"
+        android:focusableInTouchMode="false"
+        android:clickable="true" />
+
+    <!-- tvOS shows an app's name only while it is focused, which is what keeps a wall of icons quiet. -->
+    <TextView
+        android:id="@+id/label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/label_top_margin"
+        android:includeFontPadding="false"
+        android:gravity="center_horizontal"
+        android:singleLine="true"
+        android:ellipsize="end"
+        android:alpha="0"
+        android:textColor="@color/label_text"
+        android:textSize="13sp"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="0.01" />
+</LinearLayout>

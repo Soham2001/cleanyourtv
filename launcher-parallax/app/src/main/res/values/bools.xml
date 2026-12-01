@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The time, top right. tvOS shows no clock on its home screen; a TV in a room usually wants one,
+         so it is here and easy to turn off. -->
+    <bool name="show_clock">true</bool>
+
+    <!-- Cuts the focus animation back to a short, unsprung lift with no specular sweep. The TV's own
+         "remove animations" developer setting does the same thing without this being touched. -->
+    <bool name="reduced_motion">false</bool>
+</resources>

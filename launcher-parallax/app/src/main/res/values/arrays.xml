@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Packages the grid never shows, by name. Empty by default: a debloated TV has already had its
+         unwanted apps disabled, and an app that is only hidden here is still installed and running. -->
+    <string-array name="hidden_packages" />
+</resources>

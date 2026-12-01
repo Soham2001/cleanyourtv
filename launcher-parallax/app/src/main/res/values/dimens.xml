@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The strip the clock sits in. The grid starts below it, so a scrolled row never slides under
+         the time. -->
+    <dimen name="top_bar_height">44dp</dimen>
+
+    <!-- The top shelf. tvOS gives it something under half the screen; this is a little less, which
+         leaves most of a second row of icons on screen at 1080p. -->
+    <dimen name="shelf_height">200dp</dimen>
+
+    <!-- The grid's margin from the edge of the screen, measured to the icons themselves: the
+         RecyclerView's own padding takes half the gap off this, because every tile carries the other
+         half (see HomeActivity.iconHeight). -->
+    <dimen name="grid_side_padding">48dp</dimen>
+    <!-- Between one icon and the next, horizontally and vertically. Also the room a focused icon has
+         to grow into, so it cannot be much smaller than this. -->
+    <dimen name="grid_gap">20dp</dimen>
+    <dimen name="grid_bottom_padding">40dp</dimen>
+
+    <dimen name="label_top_margin">8dp</dimen>
+    <dimen name="shelf_text_margin">4dp</dimen>
+</resources>
