@@ -99,8 +99,18 @@ public class SwatchTest {
     }
 
     @Test
-    public void an_ordinary_icon_keeps_its_own_colour_on_the_plate() {
-        assertEquals(0xFF6496C8, Swatch.plate(0xFF6496C8));
+    public void an_accent_already_deep_enough_is_left_exactly_as_it_is() {
+        // Every channel at or under the cap, so there is nothing to pull down.
+        assertEquals(0xFF4A6E8A, Swatch.plate(0xFF4A6E8A));
+        assertEquals(0xFF000000, Swatch.plate(0xFF000000));
+    }
+
+    @Test
+    public void an_accent_brighter_than_the_cap_is_pulled_down_to_it() {
+        // 0xC8 is 200, above the 170 cap, so this one is scaled even though it is not pale.
+        int plate = Swatch.plate(0xFF6496C8);
+        assertEquals("the brightest channel should land on the cap", 170, plate & 0xFF);
+        assertTrue("and the others come down with it", ((plate >> 16) & 0xFF) < 0x64);
     }
 
     @Test

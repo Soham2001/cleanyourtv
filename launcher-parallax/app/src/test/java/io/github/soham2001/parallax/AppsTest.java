@@ -92,9 +92,12 @@ public class AppsTest {
 
     @Test
     public void the_last_app_is_a_right_edge_even_half_way_along_a_row() {
-        // A right press there would otherwise wrap to the row above, which reads as the cursor jumping.
-        assertTrue(Apps.atHorizontalEdge(10, 11, 5, false, false));
-        assertFalse(Apps.atHorizontalEdge(10, 11, 5, false, true));
+        // Twelve apps over five columns puts the last one at position 11, column 1: genuinely mid-row,
+        // which is the case this is about. A right press there would otherwise wrap to the row above,
+        // and that reads as the cursor jumping across the screen.
+        assertTrue(Apps.atHorizontalEdge(11, 12, 5, false, false));
+        // Left from there is still an ordinary move, because column 1 has a neighbour to its left.
+        assertFalse(Apps.atHorizontalEdge(11, 12, 5, false, true));
     }
 
     @Test
