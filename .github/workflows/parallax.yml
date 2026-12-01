@@ -73,9 +73,11 @@ jobs:
           apk=app/build/outputs/apk/release/app-release.apk
           size=$(stat -c %s "$apk")
           echo "$apk is $size bytes"
-          # No hard gate yet: there is no baseline to hold it to until the launcher has run on a TV.
-          # A launcher aimed at 1 GB sets has no business being megabytes, so this is here to be read.
           echo "### Parallax APK: $size bytes" >> "$GITHUB_STEP_SUMMARY"
+          # As an annotation too, which is the only one of these three a reader who is not signed in
+          # to GitHub can actually see. No hard gate yet: there is no baseline to hold it to until the
+          # launcher has run on a TV, and a launcher aimed at 1 GB sets should be read, not guessed at.
+          echo "::notice title=APK size::$size bytes ($((size / 1024)) KB)"
       - name: Keep the lint report when it fails
         if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
