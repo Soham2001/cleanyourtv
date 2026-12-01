@@ -1,7 +1,6 @@
 package io.github.soham2001.parallax;
 
 import android.app.Activity;
-import android.content.ActivityNotFoundException;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
@@ -379,7 +378,10 @@ public final class HomeActivity extends Activity implements HomeAdapter.Listener
     private void start(Intent intent, String label) {
         try {
             startActivity(intent);
-        } catch (ActivityNotFoundException | SecurityException | RuntimeException e) {
+            // RuntimeException alone: the two that actually happen here, ActivityNotFoundException
+            // (the app is gone) and SecurityException (its activity is not exported to us), are both
+            // subclasses of it, and naming them alongside it is not a legal multi-catch.
+        } catch (RuntimeException e) {
             Log.w(TAG, "Could not open " + label, e);
             Toast.makeText(this, getString(R.string.open_failed, label), Toast.LENGTH_SHORT).show();
             // Whatever the grid thinks is installed is out of date if the activity has gone.
